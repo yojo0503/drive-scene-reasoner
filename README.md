@@ -4,6 +4,8 @@
 
 A Qwen3-VL project for driving-scene question answering, following DriveLM-nuScenes data structures and result IDs. It provides six-camera data preparation, optional LoRA loading, training configuration and evaluation tools.
 
+[Case browser and visual ablation](docs/CASE_BROWSER.zh-CN.md)
+
 ## Goal and status
 
 The first goal is to answer questions from six synchronized camera views across four task families: perception, prediction, planning QA and ego-vehicle behavior.

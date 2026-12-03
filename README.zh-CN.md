@@ -4,6 +4,8 @@
 
 [English](README.md) · [更新记录](CHANGELOG.md) · [DriveLM 对齐说明](docs/DRIVELM_COMPATIBILITY.md) · [逐文件说明](docs/FILE_GUIDE.zh-CN.md) · [GPU 环境](docs/GPU_ENVIRONMENT.md)
 
+[驾驶场景案例库与看图对照](docs/CASE_BROWSER.zh-CN.md)
+
 ## 当前目标与进度
 
 第一阶段目标：输入同一时刻的六路摄像头图片和一个问题，输出驾驶场景回答，覆盖以下任务。

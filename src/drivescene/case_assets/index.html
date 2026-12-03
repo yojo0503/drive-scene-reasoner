@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>驾驶场景案例库 · Drive Scene Reasoner</title>
+  <link rel="stylesheet" href="/assets/style.css">
+  <script src="/assets/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">DS</span> Drive Scene Reasoner</div>
+    <nav aria-label="页面切换">
+      <button type="button" id="case-tab" aria-pressed="true">驾驶案例</button>
+      <button type="button" id="experiment-tab" aria-pressed="false">看图对照</button>
+    </nav>
+  </header>
+  <main>
+    <section id="cases-panel" aria-labelledby="page-title">
+      <div class="intro">
+        <div><h1 id="page-title">驾驶场景案例库</h1><p>浏览六路相机画面，对照两个模型在同一道题上的回答。</p></div>
+        <div id="overview" class="overview" aria-label="验证集统计"></div>
+      </div>
+      <div class="workspace">
+        <aside class="library" aria-label="案例筛选与列表">
+          <div class="library-top">
+            <h2>案例列表 <span id="case-count" aria-live="polite"></span></h2>
+            <div class="filters">
+              <label for="task">任务类别</label><select id="task"><option value="all">全部任务</option></select>
+              <label for="outcome">回答对比</label><select id="outcome"><option value="all">全部结果</option></select>
+            </div>
+          </div>
+          <div id="case-list" class="case-list"></div>
+        </aside>
+        <section class="detail" id="detail" aria-label="案例详情" aria-live="polite"></section>
+      </div>
+    </section>
+    <section id="experiment-panel" aria-labelledby="experiment-title" hidden>
+      <div class="intro"><div><h1 id="experiment-title">看图对照</h1><p>同一道题换成答案相反的场景，看看模型会不会跟着画面改答案。</p></div></div>
+      <div id="experiment-result" class="result" aria-live="polite"></div>
+    </section>
+  </main>
+  <dialog id="image-dialog" aria-labelledby="image-label">
+    <div class="dialog-bar"><strong id="image-label"></strong><form method="dialog"><button type="submit">关闭</button></form></div>
+    <img id="large-image" alt="">
+  </dialog>
+</body>
+</html>

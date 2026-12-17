@@ -23,6 +23,21 @@ python -m drivescene.case_browser prepare \
 
 案例按感知、预测、规划、自车行为各选五条，尽量兼顾微调后匹配、微调后失配、两者均匹配、两者均失配。网页顶栏的全量指标来自原始对比报告，20 个展示案例只供浏览。
 
+## 加入逐题对比和关键物体框
+
+完成下文的看图对照实验后，使用同一批题对和两版预测生成逐题清单。将 `FRAME_GRAPHS` 指向数据准备生成的 `frame_graphs.jsonl`。没有标注时可省略 `--graphs`。
+
+```bash
+export FRAME_GRAPHS="$(dirname "$VAL_MANIFEST")/frame_graphs.jsonl"
+python -m drivescene.case_browser changes \
+  --run "$VISION_DIR" --graphs "$FRAME_GRAPHS" \
+  --output "$BROWSER_DIR/pair_changes.jsonl"
+```
+
+在下方启动命令中加上 `--changes "$BROWSER_DIR/pair_changes.jsonl"`，进入「逐题对比」。默认先看微调退步的题目，可以按方向和结果筛选、切换上下题，或点「同题另一场景」查看相同问题在相反标签下的回答。开启「显示 DriveLM 标注框」后，缩略图与放大图均会标出数据集提供的关键物体。框只覆盖部分物体，编号限当前帧使用。
+
+这里仅统计正确六视角下的 Yes/No 判断，每道题按样本编号对齐。两题全对要求同一对的两道题都答对。无法解析的回答单列，缺失或重复编号会中止导出并报告编号。运行 `python -m pytest -q tests/test_pair_changes.py` 可用小样例检查对齐和评分。
+
 ## 启动并访问页面
 
 在服务器的 tmux 会话中运行：

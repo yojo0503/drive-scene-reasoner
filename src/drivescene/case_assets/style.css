@@ -58,6 +58,14 @@ select { background: #141e21; border: 1px solid var(--border); border-radius: .4
 .camera { display: block; position: relative; padding: 0; overflow: hidden; border: 1px solid var(--border); border-radius: .5rem; background: #0b1011; }
 .camera:hover { border-color: var(--accent); }
 .camera img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; }
+.image-stage { position: relative; width: fit-content; max-width: 100%; margin: auto; }
+.image-stage canvas, .camera canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+.controls { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.controls button:last-child { margin-left: auto; }
+.detail-title .tags:not(:first-child) { margin-top: .8rem; }
+.button:disabled { opacity: .45; cursor: default; }
+.box-toggle { display: inline-flex; align-items: center; gap: .35rem; margin-top: .65rem; cursor: pointer; }
+.box-toggle input { accent-color: var(--accent); }
 .camera span { position: absolute; bottom: .35rem; left: .35rem; padding: .1rem .35rem; background: #0b1216ee; border-radius: .3rem; font-size: .875rem; }
 .answer-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; margin-top: .65rem; }
 .answer-card { border: 1px solid var(--border); background: var(--panel-strong); border-radius: .65rem; padding: .75rem; min-width: 0; }
@@ -81,6 +89,8 @@ dialog::backdrop { background: #050a0bd9; }
   .workspace { grid-template-columns: minmax(170px, 210px) minmax(0, 1fr); }
 }
 @media (max-width: 690px) {
+  nav { flex-wrap: wrap; }
+  nav button, .controls button { padding: .35rem .5rem; font-size: .9rem; }
   .workspace, .answer-grid { grid-template-columns: 1fr; }
   .case-list { max-height: 200px; }
   .camera-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }

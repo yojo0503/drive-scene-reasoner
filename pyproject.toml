@@ -22,5 +22,8 @@ drivescene = "drivescene.cli:main"
 [tool.setuptools.packages.find]
 where = ["src"]
 
+[tool.setuptools.package-data]
+drivescene = ["case_assets/*.html", "case_assets/*.css", "case_assets/*.js"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -49,17 +49,29 @@ class QwenVLReasoner:
                 handles.append(im)
             from .prompts import multimodal_content
             content = multimodal_content(sample, handles)
-            messages = [{"role": "user", "content": content}]
-            batch = self.processor.apply_chat_template(
-                messages, tokenize=True, add_generation_prompt=True,
-                return_dict=True, return_tensors="pt"
-            )
-            batch.pop("token_type_ids", None)
-            batch = batch.to(self.model.device)
-            with self._torch.inference_mode():
-                output = self.model.generate(**batch, max_new_tokens=max_new_tokens, do_sample=False)
-            generated = output[0, batch["input_ids"].shape[-1]:]
-            return self.processor.decode(generated, skip_special_tokens=True).strip()
+            return self._generate_content(content, max_new_tokens)
         finally:
             for im in handles:
                 im.close()
+
+    def generate_text_only(self, task: str, question: str, max_new_tokens: int = 128) -> str:
+        """保留同一任务提示词，去掉相机图像及其位置。"""
+        from .prompts import build_prompt
+
+        if not question.strip():
+            raise ValueError("Cannot generate an answer to an empty source question")
+        content = [{"type": "text", "text": build_prompt(task, question, [])}]
+        return self._generate_content(content, max_new_tokens)
+
+    def _generate_content(self, content: list[dict], max_new_tokens: int) -> str:
+        messages = [{"role": "user", "content": content}]
+        batch = self.processor.apply_chat_template(
+            messages, tokenize=True, add_generation_prompt=True,
+            return_dict=True, return_tensors="pt"
+        )
+        batch.pop("token_type_ids", None)
+        batch = batch.to(self.model.device)
+        with self._torch.inference_mode():
+            output = self.model.generate(**batch, max_new_tokens=max_new_tokens, do_sample=False)
+        generated = output[0, batch["input_ids"].shape[-1]:]
+        return self.processor.decode(generated, skip_special_tokens=True).strip()
